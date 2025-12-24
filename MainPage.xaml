@@ -1,0 +1,120 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Clock.MainPage"
+             BackgroundColor="#111111"
+             Title="Часы">
+
+    <Grid RowSpacing="0" ColumnSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--чтобы часы были по центру-->
+        <Grid Grid.Row="0"
+              HorizontalOptions="Center" 
+              VerticalOptions="Center">
+
+            <!--циферблат фиксированного размера (поэтому круг)-->
+            <Grid x:Name="ClockFace"
+                  WidthRequest="340"
+                  HeightRequest="340">
+
+                <!--фон циферблата с небольшим градиентом-->
+                <Ellipse Stroke="#5a5a5a"
+                         StrokeThickness="6">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#3a3a3a" Offset="0" />
+                            <GradientStop Color="#222222" Offset="0.7" />
+                            <GradientStop Color="#151515" Offset="1" />
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+
+                <!--небольшая внутренняя рамка-->
+                <Ellipse Margin="18"
+                         Stroke="#1b1b1b"
+                         StrokeThickness="2" />
+
+                <!--метки 12,3,6,9-->
+                <Label Text="12"
+                       FontSize="16"
+                       TextColor="#777777"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TranslationY="-135" />
+
+                <Label Text="3"
+                       FontSize="16"
+                       TextColor="#777777"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TranslationX="135" />
+
+                <Label Text="6"
+                       FontSize="16"
+                       TextColor="#777777"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TranslationY="135" />
+
+                <Label Text="9"
+                       FontSize="16"
+                       TextColor="#777777"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TranslationX="-135" />
+
+                <!--центр-->
+                <Ellipse x:Name="CenterDot"
+                         WidthRequest="10"
+                         HeightRequest="10"
+                         Fill="#ffffff"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center" />
+
+                <!--часовая стрелка-->
+                <BoxView x:Name="HourHand"
+                         WidthRequest="6"
+                         HeightRequest="90"
+                         Color="#f0f0f0"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         AnchorY="1"
+                         TranslationY="-45" />
+
+                <!--минутная стрелка-->
+                <BoxView x:Name="MinuteHand"
+                         WidthRequest="4"
+                         HeightRequest="125"
+                         Color="#35a7ff"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         AnchorY="1"
+                         TranslationY="-62.5" />
+
+                <!--секундная стрелка-->
+                <BoxView x:Name="SecondHand"
+                         WidthRequest="2"
+                         HeightRequest="145"
+                         Color="#ff4b4b"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         AnchorY="1" 
+                         TranslationY="-72.5" />
+                <!--anchorY = 1 - точка поворота внизу стрелки-->
+                <!--translationY - сдвиг стрелки вверх на половину высоты(чтобы основание совпало с центром часов) -->
+            </Grid>
+        </Grid>
+
+        <!--цифровые часы внизу-->
+        <Label Grid.Row="1"
+               Text="{Binding TimeText}"
+               HorizontalOptions="Center"
+               Margin="0,18,0,24"
+               TextColor="#ffffff"
+               FontSize="26"
+               FontAttributes="Bold" />
+    </Grid>
+</ContentPage>
